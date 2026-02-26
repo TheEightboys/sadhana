@@ -108,45 +108,45 @@ export default function Scrollsection() {
         }
 
         if (circle) {
-            // Arcing from top or bottom depending on direction
+            // "Ferris Wheel" circular rotation: moves up/out or down/out
             gsap.fromTo(circle,
                 {
-                    rotation: dir === 1 ? -45 : 45, // Rotate opposite to direction
-                    y: dir === 1 ? 120 : -120, // Next comes from bottom (+120), Prev comes from top (-120)
+                    rotation: dir === 1 ? -90 : 90,
+                    y: dir === 1 ? 200 : -200,
                     opacity: 0,
-                    scale: 0.8
+                    scale: 0.6
                 },
                 {
                     rotation: 0,
                     y: 0,
                     opacity: 1,
                     scale: 1,
-                    duration: 0.85,
-                    ease: "back.out(1.2)"
+                    duration: 1.2,
+                    ease: "power4.out"
                 }
             );
         }
     }, [active, dir]);
 
     return (
-        <section ref={sectionRef} id="about" style={st.section}>
+        <section ref={sectionRef} id="about" className="ss-section" style={st.section}>
             <div className="noise-overlay" />
 
-            {/* Faint Shiva background - B&W to color on scroll */}
-            <img ref={shivaBgRef} src="/shiva-bg.png" alt="" style={{ ...st.shivaBg, opacity: 0.15 }} />
+            {/* Faint Shiva background - Soft pencil sketch look */}
+            <img ref={shivaBgRef} src="/shiva-bg.png" alt="" style={{ ...st.shivaBg, opacity: 0.12 }} />
 
-            <div style={st.container}>
+            <div className="ss-container" style={st.container}>
                 {/* Heading */}
-                <div ref={headRef} style={st.headWrap}>
+                <div ref={headRef} className="ss-head-wrap" style={st.headWrap}>
                     <h2 style={st.h}>Awaken</h2>
                     <h2 style={st.h}>Yourself</h2>
                     <p style={st.subH}>Learn, practice, and experience the power of Vedic traditions.</p>
                 </div>
 
                 {/* Slider */}
-                <div ref={sliderRef} style={st.slider}>
+                <div ref={sliderRef} className="ss-slider" style={st.slider}>
                     {/* Left: description */}
-                    <div className="pd-desc" key={active} style={st.left}>
+                    <div className="pd-desc ss-left" key={active} style={st.left}>
                         <h3 style={st.pTitle}>{practice.title}</h3>
                         <p style={st.pDesc}>{practice.desc}</p>
                         <div style={st.dots}>
@@ -169,7 +169,7 @@ export default function Scrollsection() {
 
                     {/* Right: circular golden frame with static image */}
                     <div style={st.right}>
-                        <button onClick={() => goTo(-1)} style={{ ...st.arrow, left: "-4rem" }}>
+                        <button className="ss-arrow-prev" onClick={() => goTo(-1)} style={{ ...st.arrow, left: "-4rem" }}>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="15 18 9 12 15 6" /></svg>
                         </button>
 
@@ -183,7 +183,7 @@ export default function Scrollsection() {
                             </div>
                         </div>
 
-                        <button onClick={() => goTo(1)} style={{ ...st.arrow, right: "-4rem" }}>
+                        <button className="ss-arrow-next" onClick={() => goTo(1)} style={{ ...st.arrow, right: "-4rem" }}>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6" /></svg>
                         </button>
                     </div>

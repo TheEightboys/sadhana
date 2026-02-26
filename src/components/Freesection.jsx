@@ -36,7 +36,7 @@ export default function Freesection() {
             <div style={st.overlay} />
 
             {/* Content — matching sadhana.app exactly */}
-            <div ref={textRef} style={st.content}>
+            <div ref={textRef} className="app-content" style={st.content}>
                 <h2 style={st.heading}>
                     It's possible with<br />Sadhana
                 </h2>
@@ -45,7 +45,7 @@ export default function Freesection() {
                 </p>
                 <a href="#" style={st.link}>
                     GET INVOLVED
-                    <span style={st.linkLine} />
+                    <span className="readMoreLine" style={st.linkLine} />
                 </a>
             </div>
 

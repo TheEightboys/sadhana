@@ -57,7 +57,7 @@ export default function Navbar() {
             </a>
 
             {/* Desktop links */}
-            <ul style={s.links}>
+            <ul className="nav-links" style={s.links}>
                 {NAV_LINKS.map((link) => (
                     <li key={link.label}>
                         <a
@@ -85,6 +85,7 @@ export default function Navbar() {
 
             {/* Hamburger for mobile */}
             <button
+                className="nav-hamburger"
                 style={s.hamburger}
                 onClick={() => setMenuOpen(!menuOpen)}
                 aria-label="Toggle menu"
@@ -96,6 +97,7 @@ export default function Navbar() {
 
             {/* Download button */}
             <a
+                className="nav-btn"
                 href="#download"
                 style={s.btn}
                 onClick={(e) => handleNavClick(e, "#footer")}

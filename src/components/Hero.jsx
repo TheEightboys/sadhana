@@ -40,11 +40,12 @@ export default function Hero({ preloaderComplete }) {
             gsap.set(chars, { opacity: 0, y: 22 });
             gsap.set([subRef.current, btnRef.current], { opacity: 0, y: 14 });
 
-            const master = gsap.timeline({ 
+            const master = gsap.timeline({
                 delay: 0.5,
                 onStart: () => {
                     // Play video when animation starts
                     if (videoRef.current) {
+                        videoRef.current.currentTime = 0;
                         videoRef.current.play().catch(e => console.log('Autoplay prevented:', e));
                     }
                 }
@@ -82,11 +83,12 @@ export default function Hero({ preloaderComplete }) {
                 trigger: sectionRef.current,
                 start: "top bottom",
                 end: "bottom top",
+                onEnter: () => videoRef.current?.play().catch(() => { }),
                 onLeave: () => videoRef.current?.pause(),
                 onLeaveBack: () => videoRef.current?.pause(),
                 onEnterBack: () => {
                     if (videoRef.current) {
-                        videoRef.current.play();
+                        videoRef.current.play().catch(() => { });
                     }
                 },
             });
@@ -120,27 +122,29 @@ export default function Hero({ preloaderComplete }) {
             <div className="noise-overlay" />
 
             {/* Video Background */}
-            <div style={st.imgWrap}>
+            <div className="hero-video-wrap" style={st.imgWrap}>
                 <video
                     ref={videoRef}
                     src="/video1.mp4"
+                    autoPlay
+                    loop
                     muted
                     playsInline
                     style={{
-                        width: "100%",
+                        width: "100%", // Fill its 75vw container
                         height: "100%",
                         objectFit: "contain",
-                        objectPosition: "left center", // Keep the temple aligned to the left
-                        mixBlendMode: "multiply", // Ensures any blank video background merges flawlessly
+                        objectPosition: "left center",
+                        mixBlendMode: "multiply",
                     }}
                 />
             </div>
 
             {/* Right-side parchment gradient so text is readable */}
-            <div style={st.rightGrad} />
+            <div className="hero-right-grad" style={st.rightGrad} />
 
             {/* Text content — right half */}
-            <div style={st.content}>
+            <div className="hero-content" style={st.content}>
                 {/* Heading with per-character spans */}
                 <div ref={headingRef} style={st.headingWrap}>
                     <div style={st.lineWrap}>
@@ -186,9 +190,12 @@ const st = {
         position: "absolute",
         top: 0,
         left: 0,
-        width: "100vw",
+        width: "75vw",
         height: "100vh",
         willChange: "transform",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "flex-start",
     },
     rightGrad: {
         position: "absolute",

@@ -43,7 +43,7 @@ export default function AppShowcase() {
             <div style={st.overlay} />
 
             {/* Content */}
-            <div ref={textRef} style={st.content}>
+            <div ref={textRef} className="app-content" style={st.content}>
                 <h2 style={st.heading}>
                     Return to your<br />glorious past
                 </h2>

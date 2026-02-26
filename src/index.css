@@ -196,3 +196,150 @@ ul {
     transform: translateY(6px);
   }
 }
+
+/* ─── Mobile Responsiveness ──────────────────────── */
+@media screen and (max-width: 768px) {
+
+  /* Typography scale */
+  h1,
+  h2 {
+    font-size: clamp(2rem, 8vw, 2.5rem) !important;
+  }
+
+  /* Navbar */
+  .nav-links,
+  .nav-btn {
+    display: none !important;
+  }
+
+  .nav-hamburger {
+    display: flex !important;
+  }
+
+  /* Hero section */
+  .hero-video-wrap {
+    width: 100vw !important;
+    height: 50vh !important;
+    top: 10vh !important;
+    justify-content: center !important;
+  }
+
+  .hero-video-wrap video {
+    width: 100% !important;
+    height: 100% !important;
+    object-position: center top !important;
+    object-fit: contain !important;
+  }
+
+  .hero-right-grad {
+    background: linear-gradient(180deg, rgba(220, 201, 163, 0) 0%, rgba(220, 201, 163, 0.5) 30%, rgba(220, 201, 163, 0.95) 50%, rgba(220, 201, 163, 1) 100%) !important;
+  }
+
+  .hero-content {
+    top: auto !important;
+    bottom: 12vh !important;
+    right: 5vw !important;
+    left: 5vw !important;
+    transform: none !important;
+    max-width: 90vw !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .hero-content .hc {
+    justify-content: center !important;
+  }
+
+  .hero-content a {
+    align-self: center !important;
+  }
+
+  .scroll-indicator {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    bottom: 1.5rem !important;
+  }
+
+  .music-icon {
+    bottom: 1rem !important;
+    left: 1rem !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  /* Scrollsection */
+  .ss-section {
+    padding: 6rem 5vw 4rem !important;
+  }
+
+  .ss-container {
+    padding-left: 0 !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .ss-slider {
+    gap: 2.5rem !important;
+    justify-content: center !important;
+    flex-direction: column-reverse !important;
+  }
+
+  .ss-head-wrap {
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .ss-left {
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .ss-arrow-prev {
+    left: 0 !important;
+    transform: translateX(-20%) !important;
+  }
+
+  .ss-arrow-next {
+    right: 0 !important;
+    transform: translateX(20%) !important;
+  }
+
+  /* Appshowcase */
+  .app-content {
+    padding: 0 5vw !important;
+    text-align: center !important;
+    align-items: center !important;
+  }
+
+  .app-content a {
+    align-self: center !important;
+  }
+
+  /* Footer */
+  .footer-content {
+    padding: 4rem 1.5rem 3rem !important;
+  }
+
+  .footer-tagwrap {
+    gap: 1rem !important;
+  }
+
+  .footer-tagwrap svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  .footer-apps {
+    gap: 2rem !important;
+  }
+
+  .footer-app-circle {
+    width: 65px !important;
+    height: 65px !important;
+  }
+
+  .footer-bottom-links {
+    gap: 1.5rem !important;
+  }
+}
