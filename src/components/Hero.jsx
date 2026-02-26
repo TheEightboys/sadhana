@@ -25,7 +25,7 @@ function SplitText({ text, className }) {
     );
 }
 
-export default function Hero() {
+export default function Hero({ preloaderComplete }) {
     const sectionRef = useRef(null);
     const headingRef = useRef(null);
     const subRef = useRef(null);
@@ -33,12 +33,22 @@ export default function Hero() {
     const videoRef = useRef(null);
 
     useEffect(() => {
+        if (!preloaderComplete) return;
+
         let ctx = gsap.context(() => {
             const chars = headingRef.current.querySelectorAll(".hc");
             gsap.set(chars, { opacity: 0, y: 22 });
             gsap.set([subRef.current, btnRef.current], { opacity: 0, y: 14 });
 
-            const master = gsap.timeline({ delay: 0.5 });
+            const master = gsap.timeline({ 
+                delay: 0.5,
+                onStart: () => {
+                    // Play video when animation starts
+                    if (videoRef.current) {
+                        videoRef.current.play().catch(e => console.log('Autoplay prevented:', e));
+                    }
+                }
+            });
 
             // Per-character text formation
             master.to(
@@ -72,20 +82,13 @@ export default function Hero() {
                 trigger: sectionRef.current,
                 start: "top bottom",
                 end: "bottom top",
-                onEnter: () => {
-                    if (videoRef.current) {
-                        videoRef.current.currentTime = 0;
-                        videoRef.current.play();
-                    }
-                },
-                onEnterBack: () => {
-                    if (videoRef.current) {
-                        videoRef.current.currentTime = 0;
-                        videoRef.current.play();
-                    }
-                },
                 onLeave: () => videoRef.current?.pause(),
                 onLeaveBack: () => videoRef.current?.pause(),
+                onEnterBack: () => {
+                    if (videoRef.current) {
+                        videoRef.current.play();
+                    }
+                },
             });
 
             // Parallax on scroll for the video wrapper
@@ -99,10 +102,11 @@ export default function Hero() {
                     scrub: true,
                 },
             });
+
         }, sectionRef);
 
         return () => ctx.revert();
-    }, []);
+    }, [preloaderComplete]);
 
     const scrollToNext = () => {
         window.scrollTo({
@@ -125,9 +129,9 @@ export default function Hero() {
                     style={{
                         width: "100%",
                         height: "100%",
-                        objectFit: "cover",
-                        objectPosition: "center center", // Re-center for full 16:9 view
-                        mixBlendMode: "multiply",
+                        objectFit: "contain",
+                        objectPosition: "left center", // Keep the temple aligned to the left
+                        mixBlendMode: "multiply", // Ensures any blank video background merges flawlessly
                     }}
                 />
             </div>

@@ -3,8 +3,8 @@ import gsap from "gsap";
 
 const NAV_LINKS = [
     { label: "About", href: "#about" },
-    { label: "Get involved", href: "#involved" },
     { label: "Blog", href: "#blog" },
+    { label: "Get involved", href: "#involved" },
     { label: "Contact", href: "#contact" },
     { label: "FAQ", href: "#faq" },
 ];

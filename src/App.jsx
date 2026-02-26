@@ -73,7 +73,7 @@ export default function App() {
         }}
       >
         <Navbar />
-        <Hero />
+        <Hero preloaderComplete={loaded} />
         <Scrollsection />
         <AppShowcase />
         <Freesection />

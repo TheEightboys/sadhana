@@ -210,9 +210,9 @@ const st = {
     },
     shivaBg: {
         position: "absolute",
-        right: "-2%", top: "45%",
-        transform: "translateY(-50%)",
-        height: "115%", width: "auto",
+        right: "-10%", top: "50%",
+        transform: "translateY(-40%)",
+        height: "145%", width: "auto",
         objectFit: "contain",
         opacity: 0.65,
         mixBlendMode: "multiply",
